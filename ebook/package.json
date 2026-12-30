@@ -1,0 +1,7 @@
+{
+  "name": "chinese-history-ebook",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "marked": "17.0.5" }
+}

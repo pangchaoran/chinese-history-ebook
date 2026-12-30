@@ -1,0 +1,29 @@
+《中国历史简述》电子书
+
+阅读
+
+双击项目根目录下的“中国历史简述.html”即可离线阅读，只需复制这一个文件。点击书名可查看总目录、年代、阅读线索和参考资料。访问外部参考资料需要联网。
+
+用 Ctrl+K 或 ⌘K 搜索全书，按左右方向键可切换篇目，Esc 收起浮层或清除高亮。浏览器打印功能会输出总目录和全部正文。
+
+阅读位置、书签和偏好设置保存在浏览器的本地存储中。换浏览器、移动文件或清除浏览数据时，原有记录可能无法沿用。全书进度按篇目字数和当前篇的滚动位置估算，篇首阅读用时按每分钟约 400 字估算。
+
+更新
+
+修改 md 目录内的文件后，在项目根目录用 Node.js 20 或更新版本和 npm 重新生成。初次使用需安装构建依赖。
+
+    npm --prefix ebook install
+    npm --prefix ebook run build
+
+构建脚本从 md/00_目录.md 的分组和表格读取篇名、顺序、年代和正文路径，重写篇间链接，并将东汉篇的八步循环图转成离线图解。输出会覆盖根目录下的同名 HTML，原稿不受影响。
+
+插图
+
+篇首装饰插图由内置图像生成工具生成，保存为 ebook/mountains.webp 并嵌入成书。它不代表特定时代的建筑复原。
+
+生成提示词
+
+Use case: illustration-story
+Asset type: a horizontal panoramic Chinese ink painting for the opening of a history book. Very wide 3:1 aspect ratio.
+Paint an exquisitely atmospheric traditional Chinese shan shui landscape on very pale, near-white warm ivory xuan paper. Layered jagged mountain peaks in receding cool gray-green ink washes, tall and dramatic but airy, bands of ethereal white mist, intricate dry-brush rock texture. On the right a beautiful dark, detailed Song dynasty multi-tiered Chinese pagoda standing on a crag among a few bent pine trees, overlooking a vast river. A small distant cinnabar red round sun in the pale sky just to the left of the peaks. A few tiny expressive ink birds flying, a minute lonely fisherman's skiff on the still river with faint ripples. Rich ink brush detail, a very refined classical Chinese handscroll, understated elegance, naturalistic painting. Spacious, airy and light, subtle celadon tones, one red accent.
+Composition is deliberately asymmetrical. Panoramic landscape format. The main objects (pagoda and pine trees) sit at 80% across the image. The small sun is at 53% across. Concentrate the beautifully detailed mountains on the right half. Let the scenery gradually dissolve into luminous white mist on the left, the left third mostly blank paper and just a few faint distant mountain silhouettes. Flow uninterrupted into blank mist along the bottom edge. Nothing cropped off at top. White sky above. No text, no writing, no stamps or seals, no calligraphy, no borders, no UI, no frame, no photo or mockup.

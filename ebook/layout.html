@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{{title}}</title>
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="2.6" y="4" width="18.8" height="16" rx="2.2"/><path d="M9 4v16M5.6 8h.5m-.5 3h.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5.2 5.2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 4h14M12 21V9m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4.8v14q5-1.8 10 1.2 5-3 10-1.2v-14Q17 3 12 6v14"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 21V4.6A1.6 1.6 0 0 1 7.6 3h8.8A1.6 1.6 0 0 1 18 4.6V21l-6-4.2Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 14.1A9 9 0 0 1 9.9 3.1 9.1 9.1 0 1 0 20.9 14.1Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10.5h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
+</svg>
+<a href="#reading" class="skip">跳到正文</a>
+<div id="veil" hidden></div>
+<aside id="sidebar" aria-label="全书导航">
+  <div class="brand">
+    <a href="#c00" title="查看全书目录与年代">
+      <svg class="seal" width="34" height="36" viewBox="0 0 36 38" aria-hidden="true">
+        <path fill="currentColor" d="M2 1 14 0l8 .6L33 .3 35 2l.6 9-.5 14 .4 10-2.5 2-13 .5-9-.5-9 .4L.5 35l.3-13L0 14 .5 3Z"/>
+        <g fill="none" stroke="var(--seal-ink)" stroke-linejoin="round" stroke-linecap="round">
+          <path stroke-width="1" d="M3.5 3.5 32 3l.4 31.2-29 .2Z"/>
+          <path stroke-width="2" d="M9 10h18v9H9zM18 6v11q0 9-11 14M8 22q6 6 20 9M13 10v9m10-9v9"/>
+        </g>
+      </svg>
+      {{title}}
+    </a>
+    <button id="closeSide" class="tool mobile" aria-label="收起侧栏">{icon:close}</button>
+  </div>
+  <button class="searchbox" aria-label="搜索全书" aria-keyshortcuts="Control+k Meta+k">{icon:search}搜索全书<kbd>Ctrl K</kbd></button>
+  <div class="tabs">
+    <button aria-pressed="true" id="tocTab" aria-controls="toc">{icon:list}目录</button>
+    <button aria-pressed="false" id="marksTab" aria-controls="marks">{icon:mark}书签</button>
+  </div>
+  <nav id="toc" aria-label="目录">
+  {{toc}}
+  </nav>
+  <nav id="marks" aria-label="书签" hidden></nav>
+  <div id="progress">
+    <div><span>全书进度</span><output id="percent">0%</output></div>
+    <progress max="1" value="0" aria-label="全书阅读位置"></progress>
+  </div>
+</aside>
+<div id="workspace">
+  <header id="toolbar">
+    <button id="sideToggle" class="tool" aria-controls="sidebar" aria-label="切换侧栏" title="切换侧栏">{icon:panel}</button>
+    <span class="rule desktop"></span>
+    <nav class="crumb desktop" aria-label="当前位置">
+      <a href="#c00">全书目录</a>{icon:next}<a id="period"></a>
+    </nav>
+    <a href="#c00" class="mobile small-brand">{{title}}</a>
+    <div class="tools">
+      <button id="mobileSearch" class="tool mobile" aria-label="搜索全书">{icon:search}</button>
+      <button id="outlineToggle" class="tool" aria-expanded="false" aria-controls="outline" title="本篇小节" aria-label="本篇小节">
+        <span class="desktop">本篇小节</span><span class="desktop">{icon:down}</span><span class="mobile">{icon:list}</span>
+      </button>
+      <span class="rule desktop"></span>
+      <button id="bookmark" class="tool" aria-label="添加书签" title="添加书签">{icon:mark}</button>
+      <button id="styleToggle" class="tool" title="阅读设置" aria-label="阅读设置" aria-controls="settings" aria-expanded="false">Aa</button>
+      <button id="night" class="tool" title="夜间模式" aria-label="夜间模式">{icon:moon}{icon:sun}</button>
+      <button id="full" class="tool desktop" aria-label="全屏阅读" title="全屏阅读">{icon:expand}{icon:shrink}</button>
+    </div>
+  </header>
+  <nav class="popover" aria-label="本篇小节" id="outline" hidden></nav>
+  <section class="popover" id="settings" aria-label="阅读设置" hidden>
+    <div class="setting-head"><b>阅读设置</b><button id="reset">恢复默认</button></div>
+    <div class="setting">字号<div><button id="less" aria-label="减小字号">A−</button><output id="size"></output><button id="more" aria-label="增大字号">A＋</button></div></div>
+    <div class="setting">字体<div data-prop="font"><button data-val="serif">宋体</button><button data-val="sans">黑体</button><button data-val="kai">楷体</button></div></div>
+    <div class="setting">行距<div data-prop="spacing"><button data-val="1.5">紧凑</button><button data-val="2">适中</button><button data-val="2.3">宽松</button></div></div>
+    <div class="setting">主题<div data-prop="theme"><button data-val="paper">纸色</button><button data-val="white">白昼</button><button data-val="dark">夜间</button></div></div>
+  </section>
+  <main id="reading" tabindex="-1">
+{{pages}}
+  </main>
+  <button id="top" hidden class="tool" aria-label="回到篇首" title="回到篇首">{icon:up}</button>
+</div>
+<dialog id="search" aria-label="搜索全书">
+  <form method="dialog">
+    {icon:search}<input type="search" id="query" autocomplete="off" aria-label="搜索全书" placeholder="搜索篇名、人物、事件…" autofocus>
+    <button class="tool" type="button" id="dismiss" aria-label="关闭搜索">{icon:close}</button>
+  </form>
+  <div id="status" aria-live="polite"></div>
+  <div id="results"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+{{script}}
+</script>
+</body>
+</html>
