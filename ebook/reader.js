@@ -11,7 +11,7 @@
   const defaults = {theme:'paper', font:'serif', size:matchMedia('(max-width:680px)').matches ? 17 : 19, spacing:'2'}
   const saved = load()
   let options = {...defaults, ...saved.options}
-  if (options.spacing === '1.7') options.spacing = '1.5'
+  if (['1.7', '1.5', '1.2'].includes(options.spacing)) options.spacing = '1.3'
   const marks = new Set((saved.marks || []).filter(id => $(id)))
   let position = saved.position, chapter, blocks, headings, total = 0
   let toastTimer, saveTimer, highlighted = [], lastLight = 'paper'
@@ -272,6 +272,7 @@
     root.dataset.theme = options.theme
     root.style.setProperty('--fontsize',options.size + 'px')
     root.style.setProperty('--leading',options.spacing)
+    root.classList.toggle('compact',options.spacing === '1.3')
     $('size').textContent = options.size
     $('less').disabled = options.size <= 15
     $('more').disabled = options.size >= 28
